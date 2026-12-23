@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClearCapacity — Interactive monday.com Sandbox Demo</title>
+  <meta name="description" content="Interactive client-side sandbox of ClearCapacity for monday.com: Weekly Capacity Matrix, Rebalance Suggestions, Team & PTO Settings, and CSV Export." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230073EA'/%3E%3Crect x='10' y='12' width='44' height='40' rx='6' fill='%23fff'/%3E%3Crect x='16' y='22' width='32' height='6' rx='3' fill='%2300C875'/%3E%3Crect x='16' y='32' width='32' height='6' rx='3' fill='%23E2445C'/%3E%3Crect x='16' y='42' width='20' height='6' rx='3' fill='%23FDAB3D'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    body { background: #f6f7fb; }
+    .demo-wrap { max-width: 1220px; margin: 16px auto 32px; padding: 0 20px; }
+    .vibe-shell {
+      background: #ffffff;
+      border: 1px solid #d0d4e4;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(24, 27, 52, 0.06);
+      overflow: hidden;
+    }
+    .vibe-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-bottom: 1px solid #e6e9f2;
+      background: #ffffff;
+    }
+    .vibe-title { display: flex; align-items: center; gap: 10px; }
+    .vibe-title h1 { font-size: 16px; margin: 0; color: #323338; font-weight: 700; }
+    .board-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0073ea;
+      background: #e6f2fe;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .vibe-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .plan-toggle {
+      display: inline-flex;
+      border: 1px solid #d0d4e4;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #f6f7fb;
+    }
+    .plan-toggle button {
+      border: 0;
+      background: transparent;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #676879;
+      cursor: pointer;
+    }
+    .plan-toggle button.active {
+      background: #0073ea;
+      color: #ffffff;
+    }
+
+    .vibe-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid #e6e9f2;
+      background: #fafbfd;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tab-group { display: flex; gap: 4px; }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #676879;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tab-btn:hover { color: #323338; }
+    .tab-btn.active { color: #0073ea; border-bottom-color: #0073ea; }
+    .tab-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: #fdecef;
+      color: #a61c33;
+    }
+    .tab-count.zero { background: #e5f9f0; color: #007042; }
+
+    .legend { display: flex; align-items: center; gap: 12px; font-size: 12px; color: #676879; }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .vibe-body { padding: 16px 18px 20px; }
+    .quota-notice {
+      display: none;
+      background: #fff5e3;
+      border: 1px solid #f5cf8e;
+      color: #8a5100;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quota-notice.visible { display: flex; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi-box {
+      border: 1px solid #e6e9f2;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #ffffff;
+    }
+    .kpi-box .lbl { font-size: 11.5px; color: #676879; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-box .val { font-size: 22px; font-weight: 800; color: #323338; margin-top: 2px; }
+    .kpi-box .val.over { color: #e2445c; }
+    .kpi-box .val.ok { color: #00854d; }
+
+    .matrix-wrap { overflow-x: auto; border: 1px solid #e6e9f2; border-radius: 8px; }
+    .matrix-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    .matrix-table th, .matrix-table td {
+      border-bottom: 1px solid #e6e9f2;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .matrix-table thead th {
+      background: #f6f7fb;
+      font-size: 12px;
+      font-weight: 700;
+      color: #676879;
+      padding: 10px;
+    }
+    .matrix-table tbody tr:last-child td { border-bottom: 0; }
+    .member-col { width: 220px; }
+    .member-info { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .m-name { font-weight: 700; font-size: 13.5px; color: #323338; }
+    .m-sub { font-size: 11.5px; color: #676879; }
+
+    .cap-cell {
+      border-radius: 7px;
+      padding: 7px 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: border-color 0.12s, box-shadow 0.12s;
+    }
+    .cap-cell:hover { border-color: #0073ea; box-shadow: 0 2px 8px rgba(0, 115, 234, 0.14); }
+    .cap-cell.available { background: #fff6e6; color: #8c5200; }
+    .cap-cell.balanced { background: #e5f9f0; color: #006b3f; }
+    .cap-cell.overloaded { background: #fdecef; color: #a61c33; }
+    .cap-cell.selected { border-color: #0073ea; box-shadow: 0 0 0 2px rgba(0, 115, 234, 0.25); }
+    .cap-top { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 13px; }
+    .cap-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.08);
+      margin: 5px 0 4px;
+      overflow: hidden;
+    }
+    .cap-bar-fill { height: 100%; border-radius: 99px; }
+    .available .cap-bar-fill { background: #fdab3d; }
+    .balanced .cap-bar-fill { background: #00c875; }
+    .overloaded .cap-bar-fill { background: #e2445c; }
+    .cap-meta { font-size: 11px; opacity: 0.9; display: flex; justify-content: space-between; }
+
+    /* Cell Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 27, 52, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 540px;
+      max-width: 96vw;
+      box-shadow: 0 20px 50px rgba(24, 27, 52, 0.25);
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid #e6e9f2;
+      background: #fafbfd;
+    }
+    .modal-head h3 { margin: 0; font-size: 15.5px; color: #323338; }
+    .modal-body { padding: 16px 18px; max-height: 70vh; overflow-y: auto; }
+    .task-row {
+      border: 1px solid #e6e9f2;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .task-row:last-child { margin-bottom: 0; }
+    .task-name { font-weight: 700; font-size: 13.5px; color: #323338; }
+    .task-meta { font-size: 12px; color: #676879; margin-top: 2px; }
+    .hrs-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #e6f2fe;
+      color: #0073ea;
+      padding: 4px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* Rebalance cards */
+    .rebal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 820px) { .rebal-grid { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .rebal-card {
+      border: 1px solid #e6e9f2;
+      border-radius: 9px;
+      padding: 14px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rebal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .rebal-flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      background: #f6f7fb;
+      padding: 8px 10px;
+      border-radius: 7px;
+      flex-wrap: wrap;
+    }
+    .util-chip { font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+
+    /* Team & PTO settings */
+    .settings-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .settings-grid { grid-template-columns: 1fr; } }
+    .settings-panel { border: 1px solid #e6e9f2; border-radius: 9px; padding: 14px 16px; background: #ffffff; }
+    .settings-panel h3 { margin: 0 0 12px; font-size: 15px; color: #323338; }
+    .member-edit-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 90px;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid #f0f2f7;
+    }
+    .member-edit-row:last-child { border-bottom: 0; }
+    .input-sm {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #d0d4e4;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #323338;
+    }
+    .pto-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .pto-form .full { grid-column: 1 / -1; }
+    .pto-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid #e6e9f2;
+      border-radius: 7px;
+      margin-bottom: 7px;
+      font-size: 12.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #181b34;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.18s, transform 0.18s;
+      pointer-events: none;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="./index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0073EA"/><rect x="76" y="92" width="360" height="328" rx="34" fill="#FFFFFF"/><circle cx="122" cy="128" r="12" fill="#00C875"/><circle cx="158" cy="128" r="12" fill="#FDAB3D"/><circle cx="194" cy="128" r="12" fill="#E2445C"/><rect x="116" y="196" width="280" height="28" rx="14" fill="#00C875"/><rect x="116" y="266" width="280" height="28" rx="14" fill="#E2445C"/><rect x="116" y="336" width="160" height="28" rx="14" fill="#FDAB3D"/></svg><span>ClearCapacity</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a class="active" href="./demo.html">Live Demo</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./security.html">Security</a>
+        <a href="./support.html">Support</a>
+      </nav>
+      <a class="btn btn-sm" href="./pricing.html">Plans from €0</a>
+    </div>
+  </header>
+
+  <main class="demo-wrap">
+    <div class="vibe-shell">
+      <div class="vibe-topbar">
+        <div class="vibe-title">
+          <h1>ClearCapacity — Team Workload</h1>
+          <span class="board-chip">Board: Q1 Product Delivery</span>
+        </div>
+        <div class="vibe-controls">
+          <div class="plan-toggle" role="group" aria-label="Simulate Plan">
+            <button type="button" data-plan="free">Free (5)</button>
+            <button type="button" data-plan="pro" class="active">Pro €19 (25)</button>
+            <button type="button" data-plan="business">Business €49 (∞)</button>
+          </div>
+          <button id="btnResetDemo" class="btn btn-sm" type="button">Reset</button>
+          <button id="btnExportCsv" class="btn btn-primary btn-sm" type="button">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="vibe-tabs">
+        <div class="tab-group" role="tablist">
+          <button class="tab-btn active" role="tab" data-tab="matrix" aria-selected="true">Weekly Capacity Matrix</button>
+          <button class="tab-btn" role="tab" data-tab="rebalance" aria-selected="false">
+            Rebalance Suggestions <span id="tabRebalCount" class="tab-count">0</span>
+          </button>
+          <button class="tab-btn" role="tab" data-tab="settings" aria-selected="false">Team &amp; PTO Settings</button>
+        </div>
+        <div class="legend">
+          <span><i class="legend-dot" style="background:#fdab3d"></i>Available (&lt;70%)</span>
+          <span><i class="legend-dot" style="background:#00c875"></i>Balanced (70–95%)</span>
+          <span><i class="legend-dot" style="background:#e2445c"></i>Overloaded (&gt;95%)</span>
+        </div>
+      </div>
+
+      <div class="vibe-body">
+        <div id="quotaNotice" class="quota-notice">
+          <span id="quotaText"></span>
+          <button id="btnSwitchPro" class="btn btn-primary btn-sm" type="button">Preview Pro (€19/mo)</button>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="lbl">Visible Members</div><div id="kpiMembers" class="val">8</div></div>
+          <div class="kpi-box"><div class="lbl">Avg Team Utilization</div><div id="kpiAvg" class="val">0%</div></div>
+          <div class="kpi-box"><div class="lbl">Overloaded Weeks</div><div id="kpiOver" class="val over">0</div></div>
+          <div class="kpi-box"><div class="lbl">Balanced Weeks</div><div id="kpiBal" class="val ok">0</div></div>
+        </div>
+
+        <!-- TAB 1: WEEKLY CAPACITY MATRIX -->
+        <section id="panel-matrix">
+          <div class="matrix-wrap">
+            <table class="matrix-table">
+              <thead id="matrixHead"></thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 2: REBALANCE SUGGESTIONS -->
+        <section id="panel-rebalance" class="hidden">
+          <div id="rebalanceContainer" class="rebal-grid"></div>
+        </section>
+
+        <!-- TAB 3: TEAM & PTO SETTINGS -->
+        <section id="panel-settings" class="hidden">
+          <div class="settings-grid">
+            <div class="settings-panel">
+              <h3>Member Weekly Capacity &amp; Roles</h3>
+              <p style="font-size:12.5px;color:#676879;margin:-6px 0 12px">Edit weekly hours (e.g., 40h → 32h part-time) and watch the capacity matrix recalculate immediately.</p>
+              <div id="memberSettingsList"></div>
+            </div>
+            <div class="settings-panel">
+              <h3>PTO &amp; Holiday Overrides</h3>
+              <form id="ptoAddForm" class="pto-form">
+                <select id="ptoMemberSelect" class="input-sm full" required></select>
+                <input id="ptoDateInput" class="input-sm" type="date" value="2027-01-19" min="2027-01-11" max="2027-02-05" required />
+                <input id="ptoHoursInput" class="input-sm" type="number" min="4" max="40" step="4" value="8" required />
+                <input id="ptoReasonInput" class="input-sm full" type="text" placeholder="Reason (e.g., Annual Leave, Public Holiday)" value="Annual Leave" required />
+                <button class="btn btn-primary btn-sm full" type="submit">Add PTO Entry</button>
+              </form>
+              <div id="ptoList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- CELL DETAIL MODAL -->
+  <div id="cellModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Workload Detail</h3>
+        <button id="modalClose" class="btn btn-sm" type="button">Close</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const START_DATE = "2027-01-11"; // 4 weeks: W02 (Jan 11-15), W03 (Jan 18-22), W04 (Jan 25-29), W05 (Feb 1-5)
+    const PLANS = {
+      free: { id: "free", name: "Free", priceEur: 0, maxMembers: 5 },
+      pro: { id: "pro", name: "Pro", priceEur: 19, maxMembers: 25 },
+      business: { id: "business", name: "Business", priceEur: 49, maxMembers: Infinity },
+    };
+
+    const INITIAL_MEMBERS = [
+      { id: "m1", name: "Ines Ferreira", role: "Engineering", weeklyHours: 40, color: "#0073EA" },
+      { id: "m2", name: "Tiago Mendes", role: "Engineering", weeklyHours: 40, color: "#0086C0" },
+      { id: "m3", name: "Clara Nogueira", role: "Engineering", weeklyHours: 32, color: "#579BFC" },
+      { id: "m4", name: "Sofia Alves", role: "Design", weeklyHours: 40, color: "#A25DDC" },
+      { id: "m5", name: "Rui Gomes", role: "Design", weeklyHours: 40, color: "#784BD1" },
+      { id: "m6", name: "Marta Lima", role: "Ops", weeklyHours: 40, color: "#00A37A" },
+      { id: "m7", name: "Joao Pinto", role: "Ops", weeklyHours: 40, color: "#2B76E5" },
+      { id: "m8", name: "Beatriz Rocha", role: "Engineering", weeklyHours: 40, color: "#333333" },
+    ];
+
+    const INITIAL_PTO = [
+      { id: "pto-1", memberId: "m4", date: "2027-01-20", hours: 8, reason: "Annual Leave (1d)" },
+      { id: "pto-2", memberId: "m6", date: "2027-01-26", hours: 16, reason: "Offsite Training (2d)" },
+      { id: "pto-3", memberId: "m3", date: "2027-02-02", hours: 8, reason: "Personal Day (1d)" },
+    ];
+
+    // 24 unique, realistic B2B tasks across Engineering, Design, and Ops
+    const INITIAL_ITEMS = [
+      { id: "t01", name: "Billing Webhook Idempotency", ownerId: "m1", effortHours: 28, timelineFrom: "2027-01-11", timelineTo: "2027-01-15", status: "Working on it", priority: "High" },
+      { id: "t02", name: "OAuth Token Refresh Hardening", ownerId: "m1", effortHours: 16, dueDate: "2027-01-14", status: "Working on it", priority: "High" },
+      { id: "t03", name: "PostgreSQL Index Tuning", ownerId: "m1", effortHours: 24, timelineFrom: "2027-01-18", timelineTo: "2027-01-22", status: "Working on it", priority: "Medium" },
+      { id: "t04", name: "Rate Limiter Middleware", ownerId: "m1", effortHours: 20, timelineFrom: "2027-01-25", timelineTo: "2027-01-29", status: "Scheduled", priority: "Medium" },
+      { id: "t05", name: "GraphQL Batching Layer", ownerId: "m2", effortHours: 16, timelineFrom: "2027-01-11", timelineTo: "2027-01-15", status: "Working on it", priority: "Medium" },
+      { id: "t06", name: "Audit Log Export Worker", ownerId: "m2", effortHours: 30, timelineFrom: "2027-01-18", timelineTo: "2027-01-22", status: "Working on it", priority: "High" },
+      { id: "t07", name: "SSO SAML Metadata Parser", ownerId: "m2", effortHours: 34, timelineFrom: "2027-01-25", timelineTo: "2027-01-29", status: "Scheduled", priority: "High" },
+      { id: "t08", name: "API v2 Deprecation Notices", ownerId: "m2", effortHours: 24, timelineFrom: "2027-02-01", timelineTo: "2027-02-05", status: "Scheduled", priority: "Low" },
+      { id: "t09", name: "Accessibility Keyboard Audit", ownerId: "m3", effortHours: 24, timelineFrom: "2027-01-11", timelineTo: "2027-01-15", status: "Working on it", priority: "Medium" },
+      { id: "t10", name: "Board View Table Virtualization", ownerId: "m3", effortHours: 36, timelineFrom: "2027-01-18", timelineTo: "2027-01-22", status: "Working on it", priority: "High" },
+      { id: "t11", name: "Dark Mode Contrast Fixes", ownerId: "m3", effortHours: 18, timelineFrom: "2027-01-25", timelineTo: "2027-01-29", status: "Scheduled", priority: "Low" },
+      { id: "t12", name: "CSV Export Encoding Patch", ownerId: "m3", effortHours: 12, dueDate: "2027-02-04", status: "Scheduled", priority: "Medium" },
+      { id: "t13", name: "Onboarding Checklist Wireframes", ownerId: "m4", effortHours: 32, timelineFrom: "2027-01-11", timelineTo: "2027-01-15", status: "Working on it", priority: "High" },
+      { id: "t14", name: "Design System Token Cleanup", ownerId: "m4", effortHours: 26, timelineFrom: "2027-01-18", timelineTo: "2027-01-22", status: "Working on it", priority: "Medium" },
+      { id: "t15", name: "Pricing Modal Iteration", ownerId: "m4", effortHours: 14, dueDate: "2027-01-21", status: "Working on it", priority: "High" },
+      { id: "t16", name: "Empty State Illustrations", ownerId: "m4", effortHours: 28, timelineFrom: "2027-02-01", timelineTo: "2027-02-05", status: "Scheduled", priority: "Low" },
+      { id: "t17", name: "Interactive Prototype Usability Test", ownerId: "m5", effortHours: 20, timelineFrom: "2027-01-11", timelineTo: "2027-01-15", status: "Working on it", priority: "Medium" },
+      { id: "t18", name: "Iconography Set Refresh", ownerId: "m5", effortHours: 14, timelineFrom: "2027-01-18", timelineTo: "2027-01-22", status: "Working on it", priority: "Low" },
+      { id: "t19", name: "Marketplace Listing Screenshots", ownerId: "m5", effortHours: 30, timelineFrom: "2027-01-25", timelineTo: "2027-01-29", status: "Scheduled", priority: "High" },
+      { id: "t20", name: "SOC 2 Evidence Collection", ownerId: "m6", effortHours: 34, timelineFrom: "2027-01-11", timelineTo: "2027-01-15", status: "Working on it", priority: "High" },
+      { id: "t21", name: "Vendor DPA Renewal Tracker", ownerId: "m6", effortHours: 28, timelineFrom: "2027-01-25", timelineTo: "2027-01-29", status: "Working on it", priority: "High" },
+      { id: "t22", name: "Support SLA Escalation Runbook", ownerId: "m7", effortHours: 16, timelineFrom: "2027-01-25", timelineTo: "2027-01-29", status: "Scheduled", priority: "Medium" },
+      { id: "t23", name: "EU VAT Invoice Reconciliation", ownerId: "m7", effortHours: 30, timelineFrom: "2027-02-01", timelineTo: "2027-02-05", status: "Scheduled", priority: "Medium" },
+      { id: "t24", name: "CI Pipeline Cache Optimization", ownerId: "m8", effortHours: 16, timelineFrom: "2027-01-18", timelineTo: "2027-01-22", status: "Working on it", priority: "Medium" },
+    ];
+
+    let state = {
+      planId: "pro",
+      activeTab: "matrix",
+      members: structuredClone(INITIAL_MEMBERS),
+      ptoEntries: structuredClone(INITIAL_PTO),
+      items: structuredClone(INITIAL_ITEMS),
+      selectedCell: null,
+    };
+
+    const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    function round2(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function parseUtc(str) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(str || ""));
+      if (!m) return null;
+      return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    }
+    function addDays(d, n) { const c = new Date(d.getTime()); c.setUTCDate(c.getUTCDate() + n); return c; }
+    function getIsoWeekKey(d) {
+      const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+      const dn = t.getUTCDay() || 7;
+      t.setUTCDate(t.getUTCDate() + 4 - dn);
+      const ys = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+      const wn = Math.ceil((((t - ys) / 86400000) + 1) / 7);
+      return t.getUTCFullYear() + "-W" + String(wn).padStart(2, "0");
+    }
+    function generateWeeks(startStr, count) {
+      const base = parseUtc(startStr);
+      const dn = base.getUTCDay() || 7;
+      const mon = addDays(base, -(dn - 1));
+      const weeks = [];
+      for (let i = 0; i < count; i++) {
+        const s = addDays(mon, i * 7);
+        const f = addDays(s, 4);
+        const key = getIsoWeekKey(s);
+        const range = MONTH_SHORT[s.getUTCMonth()] + " " + s.getUTCDate() + "–" + MONTH_SHORT[f.getUTCMonth()] + " " + f.getUTCDate();
+        weeks.push({ key, label: key.split("-")[1] + " (" + range + ")" });
+      }
+      return weeks;
+    }
+    function distributeEffort(item) {
+      const perWeek = {};
+      const effort = Number(item.effortHours) || 0;
+      if (effort <= 0) return perWeek;
+      if (item.timelineFrom && item.timelineTo) {
+        const s = parseUtc(item.timelineFrom), e = parseUtc(item.timelineTo);
+        const bdays = [];
+        for (let c = new Date(s.getTime()); c <= e; c = addDays(c, 1)) {
+          const dow = c.getUTCDay();
+          if (dow >= 1 && dow <= 5) bdays.push(new Date(c.getTime()));
+        }
+        if (!bdays.length) {
+          perWeek[getIsoWeekKey(s)] = round2(effort);
+        } else {
+          const perDay = effort / bdays.length;
+          for (const d of bdays) {
+            const k = getIsoWeekKey(d);
+            perWeek[k] = (perWeek[k] || 0) + perDay;
+          }
+          for (const k of Object.keys(perWeek)) perWeek[k] = round2(perWeek[k]);
+        }
+      } else if (item.dueDate) {
+        perWeek[getIsoWeekKey(parseUtc(item.dueDate))] = round2(effort);
+      }
+      return perWeek;
+    }
+
+    function computeMatrix() {
+      const plan = PLANS[state.planId];
+      const weeks = generateWeeks(START_DATE, 4);
+      const weekKeys = new Set(weeks.map((w) => w.key));
+      const visibleMembers = Number.isFinite(plan.maxMembers)
+        ? state.members.slice(0, plan.maxMembers)
+        : state.members;
+
+      const ptoMap = new Map();
+      for (const p of state.ptoEntries) {
+        const d = parseUtc(p.date);
+        if (!d) continue;
+        const wk = getIsoWeekKey(d);
+        if (!weekKeys.has(wk)) continue;
+        const k = p.memberId + "::" + wk;
+        ptoMap.set(k, round2((ptoMap.get(k) || 0) + Number(p.hours || 0)));
+      }
+
+      const itemMap = new Map();
+      for (const it of state.items) {
+        const dist = distributeEffort(it);
+        for (const [wk, hrs] of Object.entries(dist)) {
+          if (!weekKeys.has(wk) || hrs <= 0) continue;
+          const k = it.ownerId + "::" + wk;
+          if (!itemMap.has(k)) itemMap.set(k, []);
+          itemMap.get(k).push({ ...it, hoursInWeek: hrs });
+        }
+      }
+
+      let over = 0, bal = 0, totAssigned = 0, totAvail = 0;
+      const rows = visibleMembers.map((m) => {
+        const initials = m.name.split(" ").map((x) => x[0]).join("").slice(0, 2).toUpperCase();
+        const cells = {};
+        for (const w of weeks) {
+          const k = m.id + "::" + w.key;
+          const ptoHours = ptoMap.get(k) || 0;
+          const avail = Math.max(0, round2(Number(m.weeklyHours) - ptoHours));
+          const list = (itemMap.get(k) || []).sort((a, b) => b.hoursInWeek - a.hoursInWeek);
+          const assigned = round2(list.reduce((s, x) => s + x.hoursInWeek, 0));
+          let pct = 0, status = "available";
+          if (avail === 0) {
+            pct = assigned > 0 ? null : 0;
+            status = assigned > 0 ? "overloaded" : "available";
+          } else {
+            pct = Math.round((assigned / avail) * 100);
+            status = pct > 95 ? "overloaded" : pct >= 70 ? "balanced" : "available";
+          }
+          if (status === "overloaded") over++;
+          else if (status === "balanced") bal++;
+          totAssigned += assigned;
+          totAvail += avail;
+          cells[w.key] = {
+            weekKey: w.key,
+            baseHours: Number(m.weeklyHours),
+            ptoHours,
+            availableHours: avail,
+            assignedHours: assigned,
+            spareHours: Math.max(0, round2(avail - assigned)),
+            utilizationPct: pct,
+            status,
+            items: list,
+          };
+        }
+        return { ...m, initials, cells };
+      });
+
+      const suggestions = [];
+      for (const fromRow of rows) {
+        for (const w of weeks) {
+          const fc = fromRow.cells[w.key];
+          if (fc.status !== "overloaded") continue;
+          for (const item of fc.items) {
+            let best = null;
+            for (const toRow of rows) {
+              if (toRow.id === fromRow.id) continue;
+              const tc = toRow.cells[w.key];
+              if (tc.availableHours <= 0) continue;
+              const toAfter = round2(tc.assignedHours + item.hoursInWeek);
+              const toUtilAfter = Math.round((toAfter / tc.availableHours) * 100);
+              if (toUtilAfter > 95) continue;
+              const roleMatch = fromRow.role === toRow.role;
+              let score = (roleMatch ? 50 : 0) + (toUtilAfter <= 85 ? 25 : 10) + Math.round(((tc.availableHours - toAfter) / tc.availableHours) * 20);
+              const fromAfter = Math.max(0, round2(fc.assignedHours - item.hoursInWeek));
+              const fromUtilAfter = fc.availableHours > 0 ? Math.round((fromAfter / fc.availableHours) * 100) : (fromAfter > 0 ? null : 0);
+              if (fromUtilAfter !== null && fromUtilAfter <= 95) score += 15;
+              if (!best || score > best.score) {
+                best = {
+                  weekKey: w.key,
+                  weekLabel: w.label,
+                  itemId: item.id,
+                  itemName: item.name,
+                  hoursInWeek: item.hoursInWeek,
+                  fromId: fromRow.id,
+                  fromName: fromRow.name,
+                  fromRole: fromRow.role,
+                  fromUtilBefore: fc.utilizationPct,
+                  fromUtilAfter,
+                  toId: toRow.id,
+                  toName: toRow.name,
+                  toRole: toRow.role,
+                  toUtilBefore: tc.utilizationPct,
+                  toUtilAfter,
+                  roleMatch,
+                  spareHours: tc.spareHours,
+                  score,
+                };
+              }
+            }
+            if (best) suggestions.push(best);
+          }
+        }
+      }
+      suggestions.sort((a, b) => b.score - a.score || b.hoursInWeek - a.hoursInWeek);
+
+      return {
+        plan,
+        weeks,
+        rows,
+        hiddenMembers: Math.max(0, state.members.length - visibleMembers.length),
+        suggestions,
+        summary: {
+          visible: rows.length,
+          avg: totAvail > 0 ? Math.round((totAssigned / totAvail) * 100) : 0,
+          over,
+          bal,
+        },
+      };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function renderAll() {
+      const data = computeMatrix();
+      window.__lastMatrix = data;
+
+      // Plan buttons & quota banner
+      document.querySelectorAll(".plan-toggle button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.plan === state.planId);
+      });
+      const qNotice = document.getElementById("quotaNotice");
+      if (data.hiddenMembers > 0) {
+        document.getElementById("quotaText").textContent =
+          "Free plan shows up to 5 team members (" + data.hiddenMembers + " hidden). Upgrade to Pro (€19/month, up to 25 members) or Business (€49/month, unlimited).";
+        qNotice.classList.add("visible");
+      } else {
+        qNotice.classList.remove("visible");
+      }
+
+      // KPIs & tab badge
+      document.getElementById("kpiMembers").textContent = data.summary.visible + " / " + state.members.length;
+      document.getElementById("kpiAvg").textContent = data.summary.avg + "%";
+      document.getElementById("kpiOver").textContent = String(data.summary.over);
+      document.getElementById("kpiBal").textContent = String(data.summary.bal);
+      const rc = document.getElementById("tabRebalCount");
+      rc.textContent = String(data.suggestions.length);
+      rc.classList.toggle("zero", data.suggestions.length === 0);
+
+      // Matrix table
+      document.getElementById("matrixHead").innerHTML =
+        "<tr><th class='member-col'>Team Member</th>" +
+        data.weeks.map((w) => "<th>" + esc(w.label) + "</th>").join("") +
+        "</tr>";
+
+      document.getElementById("matrixBody").innerHTML = data.rows
+        .map((r) => {
+          const tds = data.weeks
+            .map((w) => {
+              const c = r.cells[w.key];
+              const pctText = c.utilizationPct === null ? "∞%" : c.utilizationPct + "%";
+              const barWidth = c.utilizationPct === null ? 100 : Math.min(100, c.utilizationPct);
+              const ptoLabel = c.ptoHours > 0 ? "-" + c.ptoHours + "h PTO" : c.items.length + " task" + (c.items.length === 1 ? "" : "s");
+              const isSel = state.selectedCell && state.selectedCell.memberId === r.id && state.selectedCell.weekKey === w.key;
+              return (
+                "<td><div class='cap-cell " + c.status + (isSel ? " selected" : "") + "' data-member='" + esc(r.id) + "' data-week='" + esc(w.key) + "'>" +
+                "<div class='cap-top'><span>" + pctText + "</span><span>" + c.assignedHours + "h / " + c.availableHours + "h</span></div>" +
+                "<div class='cap-bar'><div class='cap-bar-fill' style='width:" + barWidth + "%'></div></div>" +
+                "<div class='cap-meta'><span>" + esc(ptoLabel) + "</span><span>" + (c.status === "overloaded" ? "Overloaded" : c.status === "balanced" ? "Balanced" : "Available") + "</span></div>" +
+                "</div></td>"
+              );
+            })
+            .join("");
+          return (
+            "<tr><td><div class='member-info'><span class='avatar' style='background:" + esc(r.color) + "'>" + esc(r.initials) + "</span>" +
+            "<div><div class='m-name'>" + esc(r.name) + "</div><div class='m-sub'>" + esc(r.role) + " · " + r.weeklyHours + "h/wk</div></div></div></td>" +
+            tds + "</tr>"
+          );
+        })
+        .join("");
+
+      document.querySelectorAll(".cap-cell").forEach((el) => {
+        el.addEventListener("click", () => openCellModal(el.dataset.member, el.dataset.week));
+      });
+
+      // Rebalance tab
+      const rebalEl = document.getElementById("rebalanceContainer");
+      if (!data.suggestions.length) {
+        rebalEl.innerHTML =
+          "<div class='card' style='grid-column:1/-1;text-align:center;padding:32px'>" +
+          "<span class='badge badge-balanced'>All Balanced</span>" +
+          "<h3 style='margin-top:10px'>No overloaded weeks remaining</h3>" +
+          "<p>Every visible team member is within their weekly capacity threshold.</p></div>";
+      } else {
+        rebalEl.innerHTML = data.suggestions
+          .map(
+            (s) =>
+              "<div class='rebal-card'>" +
+              "<div class='rebal-top'><div><div class='m-name'>" + esc(s.itemName) + "</div><div class='m-sub'>" + esc(s.weekLabel) + " · " + s.hoursInWeek + "h</div></div>" +
+              "<span class='badge " + (s.roleMatch ? "badge-primary" : "badge-available") + "'>" + (s.roleMatch ? "Same Role: " + esc(s.toRole) : "Cross-Role") + "</span></div>" +
+              "<div class='rebal-flow'>" +
+              "<strong>" + esc(s.fromName) + "</strong> <span class='util-chip badge-overloaded'>" + (s.fromUtilBefore === null ? "∞%" : s.fromUtilBefore + "%") + " → " + s.fromUtilAfter + "%</span>" +
+              "<span>→</span>" +
+              "<strong>" + esc(s.toName) + "</strong> <span class='util-chip badge-balanced'>" + s.toUtilBefore + "% → " + s.toUtilAfter + "%</span>" +
+              "</div>" +
+              "<div style='font-size:12.5px;color:#676879'>" + esc(s.toName) + " has " + s.spareHours + "h spare capacity in " + esc(s.weekKey) + ".</div>" +
+              "<button class='btn btn-primary btn-sm' data-reassign-item='" + esc(s.itemId) + "' data-reassign-to='" + esc(s.toId) + "' data-reassign-name='" + esc(s.toName) + "'>Reassign &amp; Recalculate</button>" +
+              "</div>"
+          )
+          .join("");
+
+        rebalEl.querySelectorAll("[data-reassign-item]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const it = state.items.find((x) => x.id === btn.dataset.reassignItem);
+            if (it) {
+              it.ownerId = btn.dataset.reassignTo;
+              renderAll();
+              showToast('Reassigned "' + it.name + '" to ' + btn.dataset.reassignName + " — matrix updated.");
+            }
+          });
+        });
+      }
+
+      // Team & PTO Settings tab
+      document.getElementById("memberSettingsList").innerHTML = state.members
+        .map(
+          (m) =>
+            "<div class='member-edit-row'>" +
+            "<div class='member-info'><span class='avatar' style='background:" + esc(m.color) + "'>" + esc(m.name.split(" ").map((x) => x[0]).join("").slice(0, 2)) + "</span>" +
+            "<div><div class='m-name'>" + esc(m.name) + "</div><div class='m-sub'>" + esc(m.role) + "</div></div></div>" +
+            "<select class='input-sm' data-role-member='" + esc(m.id) + "'>" +
+            ["Engineering", "Design", "Ops"].map((r) => "<option" + (m.role === r ? " selected" : "") + ">" + r + "</option>").join("") +
+            "</select>" +
+            "<input class='input-sm' type='number' min='0' max='60' step='4' value='" + m.weeklyHours + "' data-hours-member='" + esc(m.id) + "' aria-label='Weekly hours for " + esc(m.name) + "' />" +
+            "</div>"
+        )
+        .join("");
+
+      document.querySelectorAll("[data-hours-member]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const m = state.members.find((x) => x.id === inp.dataset.hoursMember);
+          const val = Math.max(0, Math.min(80, Number(inp.value) || 0));
+          if (m) {
+            m.weeklyHours = val;
+            renderAll();
+            showToast(m.name + " weekly capacity set to " + val + "h/wk.");
+          }
+        });
+      });
+      document.querySelectorAll("[data-role-member]").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          const m = state.members.find((x) => x.id === sel.dataset.roleMember);
+          if (m) {
+            m.role = sel.value;
+            renderAll();
+            showToast(m.name + " role updated to " + sel.value + ".");
+          }
+        });
+      });
+
+      const ptoSel = document.getElementById("ptoMemberSelect");
+      const prevSel = ptoSel.value;
+      ptoSel.innerHTML = state.members.map((m) => "<option value='" + esc(m.id) + "'>" + esc(m.name) + " (" + esc(m.role) + ")</option>").join("");
+      if (prevSel && state.members.some((m) => m.id === prevSel)) ptoSel.value = prevSel;
+
+      document.getElementById("ptoList").innerHTML = state.ptoEntries.length
+        ? state.ptoEntries
+            .map((p) => {
+              const m = state.members.find((x) => x.id === p.memberId);
+              return (
+                "<div class='pto-list-item'>" +
+                "<div><strong>" + esc(m ? m.name : p.memberId) + "</strong> · " + esc(p.date) + " (-" + p.hours + "h)<div style='color:#676879'>" + esc(p.reason) + "</div></div>" +
+                "<button class='btn btn-sm' type='button' data-del-pto='" + esc(p.id) + "'>Remove</button>" +
+                "</div>"
+              );
+            })
+            .join("")
+        : "<p style='font-size:12.5px;color:#676879'>No PTO entries logged yet.</p>";
+
+      document.querySelectorAll("[data-del-pto]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.ptoEntries = state.ptoEntries.filter((p) => p.id !== btn.dataset.delPto);
+          renderAll();
+          showToast("PTO entry removed.");
+        });
+      });
+
+      // Tab visibility
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        const active = b.dataset.tab === state.activeTab;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      ["matrix", "rebalance", "settings"].forEach((t) => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", state.activeTab !== t);
+      });
+    }
+
+    function openCellModal(memberId, weekKey) {
+      const data = window.__lastMatrix;
+      const row = data.rows.find((r) => r.id === memberId);
+      const cell = row && row.cells[weekKey];
+      const wk = data.weeks.find((w) => w.key === weekKey);
+      if (!row || !cell) return;
+      state.selectedCell = { memberId, weekKey };
+
+      document.getElementById("modalTitle").textContent = row.name + " — " + (wk ? wk.label : weekKey);
+      const pct = cell.utilizationPct === null ? "∞%" : cell.utilizationPct + "%";
+      const itemsHtml = cell.items.length
+        ? cell.items
+            .map(
+              (it) =>
+                "<div class='task-row'>" +
+                "<div><div class='task-name'>" + esc(it.name) + "</div>" +
+                "<div class='task-meta'>" + esc(it.status) + " · Priority: " + esc(it.priority) + " · " +
+                (it.timelineFrom ? esc(it.timelineFrom) + " → " + esc(it.timelineTo) : "Due " + esc(it.dueDate)) + "</div></div>" +
+                "<span class='hrs-pill'>" + it.hoursInWeek + "h</span>" +
+                "</div>"
+            )
+            .join("")
+        : "<p style='color:#676879'>No tasks assigned in this week.</p>";
+
+      document.getElementById("modalBody").innerHTML =
+        "<div style='display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px'>" +
+        "<span class='badge badge-" + cell.status + "'>" + pct + " (" + cell.status + ")</span>" +
+        "<span class='badge badge-primary'>Assigned: " + cell.assignedHours + "h / Available: " + cell.availableHours + "h</span>" +
+        (cell.ptoHours > 0 ? "<span class='badge badge-available'>PTO: -" + cell.ptoHours + "h</span>" : "") +
+        "</div>" +
+        itemsHtml;
+
+      document.getElementById("cellModal").classList.add("open");
+    }
+
+    function closeCellModal() {
+      document.getElementById("cellModal").classList.remove("open");
+      state.selectedCell = null;
+    }
+
+    function exportCsv() {
+      const data = window.__lastMatrix;
+      const escCsv = (v) => {
+        let s = v === null || v === undefined ? "" : String(v);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
+      const headers = [
+        "Member",
+        "Role",
+        "Weekly Capacity (h)",
+        ...data.weeks.flatMap((w) => [w.key + " Assigned (h)", w.key + " Available (h)", w.key + " Utilization (%)", w.key + " Status"]),
+      ];
+      const lines = [headers.map(escCsv).join(",")];
+      for (const r of data.rows) {
+        const cols = [r.name, r.role, r.weeklyHours];
+        for (const w of data.weeks) {
+          const c = r.cells[w.key];
+          cols.push(c.assignedHours, c.availableHours, c.utilizationPct === null ? "INF" : c.utilizationPct, c.status);
+        }
+        lines.push(cols.map(escCsv).join(","));
+      }
+      const csv = lines.join("\r\n") + "\r\n";
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "clearcapacity-q1-delivery.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Exported clearcapacity-q1-delivery.csv (" + data.rows.length + " members).");
+    }
+
+    // Event wiring
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.activeTab = b.dataset.tab;
+        renderAll();
+      });
+    });
+    document.querySelectorAll(".plan-toggle button").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.planId = b.dataset.plan;
+        renderAll();
+        showToast("Switched sandbox to " + PLANS[state.planId].name + " plan.");
+      });
+    });
+    document.getElementById("btnSwitchPro").addEventListener("click", () => {
+      state.planId = "pro";
+      renderAll();
+    });
+    document.getElementById("btnResetDemo").addEventListener("click", () => {
+      state.members = structuredClone(INITIAL_MEMBERS);
+      state.ptoEntries = structuredClone(INITIAL_PTO);
+      state.items = structuredClone(INITIAL_ITEMS);
+      state.planId = "pro";
+      renderAll();
+      showToast("Sandbox reset to initial Q1 dataset.");
+    });
+    document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+    document.getElementById("modalClose").addEventListener("click", closeCellModal);
+    document.getElementById("cellModal").addEventListener("click", (e) => {
+      if (e.target.id === "cellModal") closeCellModal();
+    });
+    document.getElementById("ptoAddForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const memberId = document.getElementById("ptoMemberSelect").value;
+      const date = document.getElementById("ptoDateInput").value;
+      const hours = Number(document.getElementById("ptoHoursInput").value) || 8;
+      const reason = document.getElementById("ptoReasonInput").value.trim() || "PTO";
+      state.ptoEntries.push({ id: "pto-" + Date.now(), memberId, date, hours, reason });
+      renderAll();
+      showToast("Added -" + hours + "h PTO on " + date + " — capacity recalculated.");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

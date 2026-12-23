@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation — ClearCapacity for monday.com</title>
+  <meta name="description" content="Setup guide, column mapping, business-day effort math, and rebalance workflow for ClearCapacity on monday.com." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230073EA'/%3E%3Crect x='10' y='12' width='44' height='40' rx='6' fill='%23fff'/%3E%3Crect x='16' y='22' width='32' height='6' rx='3' fill='%2300C875'/%3E%3Crect x='16' y='32' width='32' height='6' rx='3' fill='%23E2445C'/%3E%3Crect x='16' y='42' width='20' height='6' rx='3' fill='%23FDAB3D'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="./index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0073EA"/><rect x="76" y="92" width="360" height="328" rx="34" fill="#FFFFFF"/><circle cx="122" cy="128" r="12" fill="#00C875"/><circle cx="158" cy="128" r="12" fill="#FDAB3D"/><circle cx="194" cy="128" r="12" fill="#E2445C"/><rect x="116" y="196" width="280" height="28" rx="14" fill="#00C875"/><rect x="116" y="266" width="280" height="28" rx="14" fill="#E2445C"/><rect x="116" y="336" width="160" height="28" rx="14" fill="#FDAB3D"/></svg><span>ClearCapacity</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./demo.html">Live Demo</a>
+        <a class="active" href="./docs.html">Docs</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./security.html">Security</a>
+        <a href="./support.html">Support</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="./demo.html">Try Live Demo</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container-narrow prose">
+      
+    <h1>Documentation</h1>
+    <p>Everything you need to add ClearCapacity to your monday.com boards and start balancing weekly workloads in under 3 minutes.</p>
+
+    <h2>1. Add the Board View</h2>
+    <p>Open any monday.com board that tracks tasks with an Owner (People), Effort (Numbers), and Timeline or Date column. Click <strong>+ Add View → Apps → ClearCapacity</strong>.</p>
+
+    <h2>2. Column Auto-Detection &amp; Mapping</h2>
+    <p>ClearCapacity automatically detects your first People, Numbers, Timeline, Date, and Status columns. You can override column IDs or customize which statuses count as completed (default: <code>Done</code>, <code>Completed</code>, <code>Cancelled</code>).</p>
+
+    <h2>3. How Weekly Effort Distribution Works</h2>
+    <ul>
+      <li><strong>Timeline items:</strong> Effort hours are divided evenly across Monday–Friday business days between the start and end dates, then summed per ISO week. Weekends are automatically excluded.</li>
+      <li><strong>Due Date items:</strong> Items without a Timeline are allocated to the ISO week of their Due Date.</li>
+      <li><strong>PTO &amp; Part-Time Capacity:</strong> Each team member defaults to 40h/week. You can edit any member's weekly capacity (e.g., 32h part-time) and log PTO/holiday hours per date. Available hours = <code>max(0, baseHours - ptoHours)</code>.</li>
+      <li><strong>Status Thresholds:</strong> Available (<code>&lt;70%</code>), Balanced (<code>70–95%</code>), Overloaded (<code>&gt;95%</code> or any assigned work during 0h full-week PTO).</li>
+    </ul>
+
+    <h2>4. 1-Click Rebalance Suggestions</h2>
+    <p>Open the <strong>Rebalance Suggestions</strong> tab to view overloaded weeks paired with movable tasks and same-role teammates who have spare capacity in the exact same ISO week. Clicking <strong>Reassign &amp; Recalculate</strong> updates the Owner column on monday.com and refreshes the matrix.</p>
+
+    <h2>5. Self-Hosting / monday code Deployment</h2>
+    <pre>npm install
+npm test
+mapps code:push</pre>
+    <p>Required monday code environment variables: <code>MONDAY_CLIENT_SECRET</code>, <code>MONDAY_SIGNING_SECRET</code>, and <code>ENFORCE_SUBSCRIPTION=true</code>.</p>
+  
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div>© 2026 Day in Portugal (Pedro Carvalho) · ClearCapacity for monday.com</div>
+      <div class="footer-links">
+        <a href="./docs.html">Docs</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./security.html">Security</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

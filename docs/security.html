@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security & Architecture — ClearCapacity for monday.com</title>
+  <meta name="description" content="Zero-egress monday code architecture, account-isolated monday Storage, JWT verification, and minimal OAuth scopes." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230073EA'/%3E%3Crect x='10' y='12' width='44' height='40' rx='6' fill='%23fff'/%3E%3Crect x='16' y='22' width='32' height='6' rx='3' fill='%2300C875'/%3E%3Crect x='16' y='32' width='32' height='6' rx='3' fill='%23E2445C'/%3E%3Crect x='16' y='42' width='20' height='6' rx='3' fill='%23FDAB3D'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="./index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0073EA"/><rect x="76" y="92" width="360" height="328" rx="34" fill="#FFFFFF"/><circle cx="122" cy="128" r="12" fill="#00C875"/><circle cx="158" cy="128" r="12" fill="#FDAB3D"/><circle cx="194" cy="128" r="12" fill="#E2445C"/><rect x="116" y="196" width="280" height="28" rx="14" fill="#00C875"/><rect x="116" y="266" width="280" height="28" rx="14" fill="#E2445C"/><rect x="116" y="336" width="160" height="28" rx="14" fill="#FDAB3D"/></svg><span>ClearCapacity</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./demo.html">Live Demo</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./pricing.html">Pricing</a>
+        <a class="active" href="./security.html">Security</a>
+        <a href="./support.html">Support</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="./demo.html">Try Live Demo</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container-narrow prose">
+      
+    <h1>Security &amp; Zero-Egress Architecture</h1>
+    <p>ClearCapacity is engineered from the ground up to keep your workspace data inside monday.com.</p>
+
+    <h2>100% Hosted on monday code</h2>
+    <p>Our Node.js backend runs exclusively on monday.com's official <strong>monday code</strong> serverless runtime. We do not operate external cloud databases, third-party analytics trackers, or external cron servers.</p>
+
+    <h2>Account-Isolated monday Storage</h2>
+    <p>Per-member weekly capacities, PTO overrides, and board column mappings are persisted via <code>@mondaycom/apps-sdk</code> <code>Storage</code> with <code>{ shared: false }</code>, ensuring strict account-level isolation.</p>
+
+    <h2>Minimal OAuth Scopes</h2>
+    <ul>
+      <li><code>boards:read</code> — Reads item owners, effort hours, timelines, due dates, and statuses on demand.</li>
+      <li><code>boards:write</code> — Updates the item Owner column only when a user explicitly clicks "Reassign &amp; Recalculate".</li>
+    </ul>
+
+    <h2>Authentication &amp; Vulnerability Reporting</h2>
+    <p>Every API request is verified against monday.com JWT session tokens signed with <code>MONDAY_CLIENT_SECRET</code>, and lifecycle webhooks are verified with <code>MONDAY_SIGNING_SECRET</code>. Report security concerns to <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
+  
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div>© 2026 Day in Portugal (Pedro Carvalho) · ClearCapacity for monday.com</div>
+      <div class="footer-links">
+        <a href="./docs.html">Docs</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./security.html">Security</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

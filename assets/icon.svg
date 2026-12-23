@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ClearCapacity logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0073EA"/>
+      <stop offset="100%" stop-color="#0052B4"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0A2540" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <rect x="76" y="92" width="360" height="328" rx="34" fill="#FFFFFF"/>
+  </g>
+  <!-- Top bar -->
+  <rect x="76" y="92" width="360" height="72" rx="34" fill="#F6F7FB"/>
+  <rect x="76" y="132" width="360" height="32" fill="#F6F7FB"/>
+  <line x1="76" y1="164" x2="436" y2="164" stroke="#E6E9F2" stroke-width="3"/>
+  <circle cx="122" cy="128" r="11" fill="#00C875"/>
+  <circle cx="156" cy="128" r="11" fill="#FDAB3D"/>
+  <circle cx="190" cy="128" r="11" fill="#E2445C"/>
+  <rect x="278" y="116" width="124" height="24" rx="12" fill="#E6F2FE"/>
+  <!-- Row 1: Balanced (green) -->
+  <circle cx="122" cy="212" r="18" fill="#0073EA"/>
+  <rect x="160" y="198" width="236" height="28" rx="14" fill="#F0F3F9"/>
+  <rect x="160" y="198" width="196" height="28" rx="14" fill="#00C875"/>
+  <!-- Row 2: Overloaded (red) -->
+  <circle cx="122" cy="282" r="18" fill="#579BFC"/>
+  <rect x="160" y="268" width="236" height="28" rx="14" fill="#F0F3F9"/>
+  <rect x="160" y="268" width="236" height="28" rx="14" fill="#E2445C"/>
+  <!-- Row 3: Available (amber/blue) -->
+  <circle cx="122" cy="352" r="18" fill="#0086C0"/>
+  <rect x="160" y="338" width="236" height="28" rx="14" fill="#F0F3F9"/>
+  <rect x="160" y="338" width="128" height="28" rx="14" fill="#FDAB3D"/>
+</svg>

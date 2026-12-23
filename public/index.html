@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClearCapacity — Board View</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <h1>ClearCapacity</h1>
+        <span id="boardName" class="board-pill">Loading board…</span>
+      </div>
+      <div class="actions">
+        <div id="planQuota" class="quota-bar">Plan: <strong>Free</strong></div>
+        <button id="btnRebalance" class="btn" type="button">Rebalance (<span id="rebalanceCount">0</span>)</button>
+        <button id="btnSettings" class="btn" type="button">Team &amp; PTO</button>
+        <button id="btnCsv" class="btn btn-primary" type="button">Export CSV</button>
+      </div>
+    </header>
+
+    <div id="quotaBanner" class="banner"></div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Team Members</div><div id="kpiMembers" class="kpi-value">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Avg Utilization</div><div id="kpiAvg" class="kpi-value">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Overloaded Weeks</div><div id="kpiOver" class="kpi-value danger">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Balanced Weeks</div><div id="kpiBal" class="kpi-value success">—</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Weekly Capacity Matrix</h2>
+        <span style="font-size:12px;color:var(--text-muted)">Click any cell to inspect assigned items</span>
+      </div>
+      <table class="matrix-table">
+        <thead id="matrixHead"></thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop">
+    <aside class="drawer">
+      <div class="drawer-header">
+        <h3 id="drawerTitle">Details</h3>
+        <button id="drawerClose" class="btn" type="button">Close</button>
+      </div>
+      <div id="drawerContent"></div>
+    </aside>
+  </div>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

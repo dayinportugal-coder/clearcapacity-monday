@@ -1,0 +1,23 @@
+{
+  "name": "clearcapacity",
+  "version": "1.0.0",
+  "description": "Team Capacity & Workload Planner for monday.com — weekly capacity matrix, PTO overrides, 1-click rebalance suggestions, and CSV export.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@mondaycom/apps-sdk": "^3.2.0",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@mondaycom/apps-cli": "^4.12.1"
+  }
+}
