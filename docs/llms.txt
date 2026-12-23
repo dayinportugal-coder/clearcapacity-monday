@@ -1,0 +1,39 @@
+# ClearCapacity for monday.com
+
+> monday.com board view app, hosted on monday code, that turns existing boards into a live weekly team workload matrix: it distributes effort across business days, subtracts PTO and part-time hours, highlights overloaded weeks, and suggests one-click rebalancing.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** monday.com
+- **Pricing:** Flat workspace pricing: Free €0/month (up to 5 team members, 1 board) · Pro €19/month (up to 25 members, unlimited boards) · Business €49/month (unlimited members and boards); paid plans include a 14-day free trial
+- **Website:** https://dayinportugal-coder.github.io/clearcapacity-monday/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **AI-readable summary (this file):** https://dayinportugal-coder.github.io/clearcapacity-monday/llms.txt
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Weekly capacity matrix that splits multi-week Timeline items across Monday–Friday business days and assigns Due Date items to the right ISO week.
+- Color-coded utilization thresholds: available (<70%), balanced (70–95%) and overloaded (>95%).
+- Ranked one-click rebalance suggestions that match movable tasks with same-role teammates who have spare capacity.
+- Per-member weekly capacity (full-time or part-time) plus PTO and public holiday entries.
+- CSV export of the workload matrix.
+- Runs 100% on monday code with account-isolated monday Storage — no external databases.
+
+## Pages & Documentation
+- [ClearCapacity — Team Capacity & Workload Planner for monday.com](https://dayinportugal-coder.github.io/clearcapacity-monday/): Spot overloaded weeks, account for PTO and part-time schedules, and rebalance monday.com tasks in one click. Runs 100% natively on monday code.
+- [ClearCapacity — Interactive monday.com Sandbox Demo](https://dayinportugal-coder.github.io/clearcapacity-monday/demo.html): Interactive client-side sandbox of ClearCapacity for monday.com: Weekly Capacity Matrix, Rebalance Suggestions, Team & PTO Settings, and CSV Export.
+- [Documentation — ClearCapacity for monday.com](https://dayinportugal-coder.github.io/clearcapacity-monday/docs.html): Setup guide, column mapping, business-day effort math, and rebalance workflow for ClearCapacity on monday.com.
+- [Pricing — ClearCapacity for monday.com](https://dayinportugal-coder.github.io/clearcapacity-monday/pricing.html): Flat workspace pricing in euros (€) for ClearCapacity on monday.com. Free, Pro €19/month, and Business €49/month.
+- [Security & Architecture — ClearCapacity for monday.com](https://dayinportugal-coder.github.io/clearcapacity-monday/security.html): Zero-egress monday code architecture, account-isolated monday Storage, JWT verification, and minimal OAuth scopes.
+- [Privacy Policy — ClearCapacity for monday.com](https://dayinportugal-coder.github.io/clearcapacity-monday/privacy.html): ClearCapacity Privacy Policy — zero external data storage, GDPR alignment, and contact details.
+- [Terms of Service — ClearCapacity for monday.com](https://dayinportugal-coder.github.io/clearcapacity-monday/terms.html): ClearCapacity Terms of Service for monday.com Marketplace customers.
+- [Support — ClearCapacity for monday.com](https://dayinportugal-coder.github.io/clearcapacity-monday/support.html): Get help with ClearCapacity for monday.com — email support, troubleshooting, and feature requests.
+- [Sitemap](https://dayinportugal-coder.github.io/clearcapacity-monday/sitemap.xml): Machine-readable list of all pages.
+- [Product Suite Hub — Day in Portugal Apps](https://dayinportugal-coder.github.io/): All apps by Pedro Carvalho (Day in Portugal).
+
+## Frequently Asked Questions
+- **How does ClearCapacity split hours across multiple weeks?** When an item has a Timeline column (start and end dates), ClearCapacity counts all Monday–Friday business days in that range and distributes effort hours evenly per business day, then sums each ISO week. Items with only a Due Date are allocated to that date's ISO week.
+- **What happens when someone takes a full week of PTO?** Available hours drop to 0h for that week. If they have 0h assigned, the cell displays 0h/0h (PTO). If tasks are still assigned during their leave, ClearCapacity flags the cell as overloaded and recommends a same-role teammate to cover.
+- **Does ClearCapacity store our monday.com items externally?** No. Items are read on demand via monday.com's GraphQL API using a short-lived session token. Only member weekly-hour overrides, PTO entries, and column mappings are persisted inside monday.com's own account-isolated Storage.
+- **How much does ClearCapacity cost?** ClearCapacity uses flat workspace pricing in euros: Free €0/month, Pro €19/month, and Business €49/month. Paid plans include a 14-day free trial.
