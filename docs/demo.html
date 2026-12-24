@@ -328,6 +328,220 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
     .hidden { display: none !important; }
+  
+    .ai-tab-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: #ede9fe;
+      color: #5b21b6;
+      letter-spacing: 0.02em;
+    }
+    .ai-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .ai-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid #e6e9f2;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f8f7ff 0%, #f0f7ff 100%);
+    }
+    .ai-header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ai-header-title h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #323338;
+    }
+    .sidekick-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5b21b6;
+      background: #ede9fe;
+      border: 1px solid #ddd6fe;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+    .ai-prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ai-chip {
+      border: 1px solid #d0d4e4;
+      background: #ffffff;
+      color: #323338;
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s, color 0.12s;
+    }
+    .ai-chip:hover, .ai-chip.active {
+      border-color: #0073ea;
+      background: #e6f2fe;
+      color: #0060b9;
+    }
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .ai-input-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #d0d4e4;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #323338;
+      background: #ffffff;
+    }
+    .ai-input-row input:focus {
+      outline: none;
+      border-color: #0073ea;
+      box-shadow: 0 0 0 3px rgba(0, 115, 234, 0.12);
+    }
+    .ai-response-card {
+      border: 1px solid #e6e9f2;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 16px;
+    }
+    .ai-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ai-intent-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0073ea;
+      background: #e6f2fe;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .ai-health-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #006b3f;
+      background: #e5f9f0;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .ai-answer-text {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #323338;
+      font-weight: 500;
+    }
+    .ai-highlights-list {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .ai-highlights-list li {
+      font-size: 12.5px;
+      color: #4b4d5a;
+      background: #f6f7fb;
+      border: 1px solid #e6e9f2;
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+    .ai-sim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ai-sim-box {
+      border: 1px solid #e6e9f2;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fafbfd;
+    }
+    .ai-sim-box.after-overload {
+      border-color: #f4b4bf;
+      background: #fdecef;
+    }
+    .ai-sim-box .sim-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #676879; }
+    .ai-sim-box .sim-val { font-size: 18px; font-weight: 800; color: #323338; margin-top: 2px; }
+    .ai-sim-box.after-overload .sim-val { color: #a61c33; }
+    .ai-proposals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 10px;
+    }
+    .ai-proposal-card {
+      border: 1px solid #e6e9f2;
+      border-radius: 9px;
+      padding: 12px 14px;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ai-proposal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ai-proposal-top strong { font-size: 13.5px; color: #323338; }
+    .ai-hours-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0060b9;
+      background: #e6f2fe;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .ai-impact-strip {
+      font-size: 12px;
+      font-weight: 700;
+      color: #006b3f;
+      background: #e5f9f0;
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+    .ai-sidekick-json {
+      margin-top: 12px;
+      border-top: 1px solid #e6e9f2;
+      padding-top: 10px;
+    }
+    .ai-sidekick-json pre {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #181b34;
+      color: #e6edf3;
+      font-size: 11.5px;
+      overflow-x: auto;
+      max-height: 220px;
+    }
+
   </style>
   <link rel="canonical" href="https://dayinportugal-coder.github.io/clearcapacity-monday/demo.html" />
   <meta name="robots" content="index, follow" />
@@ -387,6 +601,9 @@
           <button class="tab-btn" role="tab" data-tab="rebalance" aria-selected="false">
             Rebalance Suggestions <span id="tabRebalCount" class="tab-count">0</span>
           </button>
+          <button class="tab-btn" role="tab" data-tab="ai" aria-selected="false">
+            AI Capacity Advisor <span class="ai-tab-pill">AI</span>
+          </button>
           <button class="tab-btn" role="tab" data-tab="settings" aria-selected="false">Team &amp; PTO Settings</button>
         </div>
         <div class="legend">
@@ -424,7 +641,35 @@
           <div id="rebalanceContainer" class="rebal-grid"></div>
         </section>
 
-        <!-- TAB 3: TEAM & PTO SETTINGS -->
+
+        <!-- TAB 3: AI CAPACITY ADVISOR & SIDEKICK SKILL -->
+        <section id="panel-ai" class="hidden">
+          <div class="ai-shell">
+            <div class="ai-header-bar">
+              <div class="ai-header-title">
+                <h2>AI Capacity Advisor</h2>
+                <span class="sidekick-pill">monday Sidekick Skill · €0 Zero-Egress</span>
+              </div>
+              <button id="btnRunSidekick" class="btn btn-sm" type="button">Run Sidekick Health Check</button>
+            </div>
+
+            <div class="ai-prompt-chips" id="aiPromptChips">
+              <button class="ai-chip active" type="button" data-prompt="Build smart rebalance plan">Smart Rebalance Plan (&gt;100% → &lt;65%)</button>
+              <button class="ai-chip" type="button" data-prompt="Who can absorb 12h of work next week?">Who can absorb 12h of work next week?</button>
+              <button class="ai-chip" type="button" data-prompt="Show overloaded people this sprint">Show overloaded people this sprint</button>
+              <button class="ai-chip" type="button" data-prompt="Simulate 1 day PTO for Ines">Simulate 1 day PTO for Ines</button>
+            </div>
+
+            <form id="aiPromptForm" class="ai-input-row">
+              <input id="aiPromptInput" type="text" value="Build smart rebalance plan" placeholder="Ask about workload, PTO simulation, or who can absorb 12h next week…" autocomplete="off" />
+              <button class="btn btn-primary btn-sm" type="submit">Ask AI</button>
+            </form>
+
+            <div id="aiResponseContainer" class="ai-response-card"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: TEAM & PTO SETTINGS -->
         <section id="panel-settings" class="hidden">
           <div class="settings-grid">
             <div class="settings-panel">
@@ -522,6 +767,9 @@
       ptoEntries: structuredClone(INITIAL_PTO),
       items: structuredClone(INITIAL_ITEMS),
       selectedCell: null,
+      aiPrompt: "Build smart rebalance plan",
+      aiSidekickMode: false,
+      showSidekickJson: false,
     };
 
     const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -891,9 +1139,10 @@
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", active ? "true" : "false");
       });
-      ["matrix", "rebalance", "settings"].forEach((t) => {
+      ["matrix", "rebalance", "ai", "settings"].forEach((t) => {
         document.getElementById("panel-" + t).classList.toggle("hidden", state.activeTab !== t);
       });
+      renderAiAdvisor(data);
     }
 
     function openCellModal(memberId, weekKey) {
@@ -971,6 +1220,273 @@
       showToast("Exported clearcapacity-q1-delivery.csv (" + data.rows.length + " members).");
     }
 
+
+    // ---- Deterministic €0 AI Capacity Advisor & monday Sidekick Skill ----
+    function normTxt(v) {
+      return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function computeAiHealthScore(data) {
+      const total = Math.max(1, data.rows.length * data.weeks.length);
+      let s = 100 - Math.round((data.summary.over / total) * 140);
+      if (data.summary.avg > 95) s -= 18;
+      else if (data.summary.avg < 45) s -= 10;
+      s += Math.min(10, Math.round((data.summary.bal / total) * 15));
+      return Math.max(0, Math.min(100, s));
+    }
+
+    function buildDemoRebalancePlan(data) {
+      const overloaded = [];
+      const underutilized = [];
+      for (const r of data.rows) {
+        for (const w of data.weeks) {
+          const c = r.cells[w.key];
+          if (c.status === "overloaded" || (c.utilizationPct !== null && c.utilizationPct > 100)) {
+            overloaded.push({ memberId: r.id, memberName: r.name, role: r.role, weekKey: w.key, weekLabel: w.label, assignedHours: c.assignedHours, availableHours: c.availableHours, overloadHours: Math.max(0, round2(c.assignedHours - c.availableHours)), utilizationPct: c.utilizationPct });
+          } else if (c.availableHours > 0 && c.utilizationPct !== null && c.utilizationPct < 65) {
+            underutilized.push({ memberId: r.id, memberName: r.name, role: r.role, weekKey: w.key, weekLabel: w.label, spareHours: Math.max(0, round2(c.availableHours - c.assignedHours)), utilizationPct: c.utilizationPct });
+          }
+        }
+      }
+      overloaded.sort((a, b) => (b.utilizationPct ?? 999) - (a.utilizationPct ?? 999));
+      underutilized.sort((a, b) => a.utilizationPct - b.utilizationPct);
+
+      const proposals = data.suggestions.map((s) => {
+        const fromMemberId = s.fromMemberId || s.fromId;
+        const fromMemberName = s.fromMemberName || s.fromName;
+        const toMemberId = s.toMemberId || s.toId;
+        const toMemberName = s.toMemberName || s.toName;
+        const reason = s.reason || (s.roleMatch
+          ? "Same role (" + s.toRole + ") with " + s.spareHours + "h spare capacity in " + s.weekKey + "."
+          : "Cross-functional support (" + s.toRole + ") with " + s.spareHours + "h spare capacity in " + s.weekKey + ".");
+        return {
+          ...s,
+          fromMemberId,
+          fromMemberName,
+          toMemberId,
+          toMemberName,
+          reason,
+          impactSummary: fromMemberName + ": " + (s.fromUtilBefore ?? "∞") + "% → " + (s.fromUtilAfter ?? "∞") + "% | " + toMemberName + ": " + (s.toUtilBefore ?? 0) + "% → " + s.toUtilAfter + "%",
+        };
+      });
+
+      const resolved = new Set(proposals.filter((p) => p.fromUtilAfter !== null && p.fromUtilAfter <= 95).map((p) => p.fromMemberId + "::" + p.weekKey));
+      const projectedOver = Math.max(0, data.summary.over - resolved.size);
+      const healthScore = computeAiHealthScore(data);
+
+      return {
+        healthScore,
+        overloaded,
+        underutilized,
+        proposals,
+        projectedOver,
+        summary: proposals.length
+          ? "Scanned " + data.rows.length + " teammates across " + data.weeks.length + " weeks: found " + overloaded.length + " overloaded slot(s) and " + underutilized.length + " underutilized slot(s) (<65%). Generated " + proposals.length + " ranked proposal(s) reducing overloaded weeks from " + data.summary.over + " to " + projectedOver + "."
+          : "All " + data.rows.length + " team members are balanced across the 4-week horizon (health score " + healthScore + "/100).",
+      };
+    }
+
+    function evaluateDemoAiPrompt(promptText, data, sidekickMode = false) {
+      const pNorm = normTxt(promptText);
+      const healthScore = computeAiHealthScore(data);
+      const plan = buildDemoRebalancePlan(data);
+
+      function detectWeek() {
+        const mW = /\bw(\d{1,2})\b/.exec(pNorm);
+        if (mW) {
+          const k = "-W" + String(Number(mW[1])).padStart(2, "0");
+          const f = data.weeks.find((w) => w.key.endsWith(k));
+          if (f) return f;
+        }
+        if (pNorm.includes("next week") && data.weeks[1]) return data.weeks[1];
+        if (pNorm.includes("this week")) return data.weeks[0];
+        return null;
+      }
+
+      function detectHours(defH) {
+        const mh = /(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours)\b/.exec(pNorm);
+        if (mh) return Math.max(1, Number(mh[1]));
+        if (/\bhalf\s+day\b/.test(pNorm)) return 4;
+        const md = /(\d+(?:\.\d+)?)\s*(?:d|day|days)\b/.exec(pNorm);
+        if (md) return Math.max(1, round2(Number(md[1]) * 8));
+        return defH;
+      }
+
+      let out;
+
+      if (sidekickMode) {
+        out = {
+          intent: "sidekick.health_check",
+          answer: "Q1 Product Delivery capacity health score: " + healthScore + "/100. Avg utilization " + data.summary.avg + "%, " + data.summary.over + " overloaded week(s), and " + plan.underutilized.length + " underutilized slot(s) (<65%).",
+          highlights: [
+            "Skill: clearcapacity.ai_capacity_advisor (v1.0 · Zero-Egress)",
+            "Average utilization: " + data.summary.avg + "% across " + data.rows.length + " visible members",
+            "Overloaded weeks: " + data.summary.over + " (projected " + plan.projectedOver + " after top moves)",
+            "Underutilized slots (<65%): " + plan.underutilized.length,
+          ],
+          proposals: plan.proposals.slice(0, 4),
+          simulation: null,
+        };
+      } else if (/\b(simulate|what if|pto|day off|days off|vacation|leave|holiday)\b/.test(pNorm)) {
+        const member = data.rows.find((r) => pNorm.includes(normTxt(r.name)) || pNorm.includes(normTxt(r.name).split(" ")[0])) || data.rows[0];
+        const ptoHours = detectHours(8);
+        const wk = detectWeek() || data.weeks[0];
+        const before = member.cells[wk.key];
+        const afterAvail = Math.max(0, round2(before.availableHours - ptoHours));
+        const afterPct = afterAvail > 0 ? Math.round((before.assignedHours / afterAvail) * 100) : (before.assignedHours > 0 ? null : 0);
+        const afterStatus = afterPct === null || afterPct > 95 ? "overloaded" : afterPct >= 70 ? "balanced" : "available";
+        const createsOverload = afterStatus === "overloaded" && before.status !== "overloaded";
+        out = {
+          intent: "simulate_pto",
+          answer: "Simulating -" + ptoHours + "h PTO for " + member.name + " in " + wk.label + " reduces available capacity from " + before.availableHours + "h to " + afterAvail + "h (" + (before.utilizationPct ?? "∞") + "% → " + (afterPct ?? "∞") + "%" + (createsOverload ? ", NEW OVERLOAD" : ", status: " + afterStatus) + ").",
+          highlights: [
+            "Member: " + member.name + " (" + member.role + ")",
+            "Target week: " + wk.label,
+            "Available capacity: " + before.availableHours + "h → " + afterAvail + "h",
+            "Projected utilization: " + (before.utilizationPct ?? "∞") + "% → " + (afterPct ?? "∞") + "%",
+          ],
+          simulation: {
+            memberName: member.name,
+            weekLabel: wk.label,
+            ptoHours,
+            beforeAvail: before.availableHours,
+            afterAvail,
+            beforePct: before.utilizationPct ?? "∞",
+            afterPct: afterPct ?? "∞",
+            afterStatus,
+          },
+          proposals: plan.proposals.filter((p) => p.fromMemberId === member.id).slice(0, 4).length
+            ? plan.proposals.filter((p) => p.fromMemberId === member.id).slice(0, 4)
+            : plan.proposals.slice(0, 3),
+        };
+      } else if (/\b(absorb|take on|free|spare|available|room|bandwidth|who can)\b/.test(pNorm)) {
+        const reqH = detectHours(12);
+        const wk = detectWeek() || data.weeks[1] || data.weeks[0];
+        const cands = data.rows
+          .map((r) => {
+            const c = r.cells[wk.key];
+            if (!c || c.availableHours <= 0) return null;
+            const proj = Math.round(((c.assignedHours + reqH) / c.availableHours) * 100);
+            const spare = Math.max(0, round2(c.availableHours - c.assignedHours));
+            return { name: r.name, role: r.role, spare, cur: c.utilizationPct ?? 0, proj, ok: proj <= 95 };
+          })
+          .filter((x) => x && x.spare > 0)
+          .sort((a, b) => Number(b.ok) - Number(a.ok) || b.spare - a.spare);
+        const qualified = cands.filter((c) => c.ok);
+        out = {
+          intent: "absorb_capacity",
+          answer: qualified.length
+            ? qualified.length + " teammate(s) can absorb +" + reqH + "h in " + wk.label + " without crossing 95% utilization. Best match: " + qualified[0].name + " (" + qualified[0].role + ", " + qualified[0].spare + "h spare, " + qualified[0].cur + "% → " + qualified[0].proj + "%)."
+            : "No single teammate can absorb all " + reqH + "h in " + wk.label + " under 95%. Consider splitting across 2 teammates.",
+          highlights: (qualified.length ? qualified : cands).slice(0, 4).map((c) => c.name + " (" + c.role + ") — " + c.spare + "h spare · " + c.cur + "% → " + c.proj + "%"),
+          proposals: [],
+          simulation: null,
+        };
+      } else if (/\b(overload|overloaded|burnout|bottleneck|overbooked|at risk)\b/.test(pNorm)) {
+        const totalExcess = round2(plan.overloaded.reduce((s, o) => s + o.overloadHours, 0));
+        out = {
+          intent: "overloaded_report",
+          answer: plan.overloaded.length
+            ? "Detected " + plan.overloaded.length + " overloaded member-week(s) (" + totalExcess + "h excess workload). Highest pressure: " + plan.overloaded[0].memberName + " at " + (plan.overloaded[0].utilizationPct ?? "∞") + "% in " + plan.overloaded[0].weekKey + ". " + plan.proposals.length + " ranked rebalance proposal(s) ready."
+            : "Zero overloaded teammates across all 4 weeks. Health score: " + healthScore + "/100.",
+          highlights: plan.overloaded.slice(0, 4).map((o) => o.memberName + " (" + o.role + ") — " + o.weekKey + ": " + o.assignedHours + "h / " + o.availableHours + "h (" + (o.utilizationPct ?? "∞") + "%)"),
+          proposals: plan.proposals.slice(0, 4),
+          simulation: null,
+        };
+      } else {
+        out = {
+          intent: "rebalance_plan",
+          answer: plan.summary,
+          highlights: plan.proposals.slice(0, 4).map((p) => p.itemName + " (" + p.hoursInWeek + "h, " + p.weekKey + "): " + p.impactSummary),
+          proposals: plan.proposals.slice(0, 4),
+          simulation: null,
+        };
+      }
+
+      const sidekickPayload = {
+        skill: "clearcapacity.ai_capacity_advisor",
+        version: "1.0",
+        provider: "deterministic-zero-egress",
+        status: "ok",
+        action: out.intent,
+        summary: out.answer,
+        suggestedActions: (out.proposals || []).slice(0, 3).map((p) => ({
+          type: "reassign_item",
+          label: "Move " + p.itemName + " to " + p.toMemberName,
+          payload: { itemId: p.itemId, toMemberId: p.toMemberId, weekKey: p.weekKey },
+        })),
+      };
+
+      return { ...out, healthScore, sidekickPayload };
+    }
+
+    function renderAiAdvisor(data) {
+      const container = document.getElementById("aiResponseContainer");
+      if (!container) return;
+      const res = evaluateDemoAiPrompt(state.aiPrompt, data, state.aiSidekickMode);
+
+      const simHtml = res.simulation
+        ? '<div class="ai-sim-grid">' +
+            '<div class="ai-sim-box"><div class="sim-lbl">Before PTO (' + esc(res.simulation.weekLabel) + ')</div><div class="sim-val">' + res.simulation.beforePct + '% (' + res.simulation.beforeAvail + 'h avail)</div></div>' +
+            '<div class="ai-sim-box ' + (res.simulation.afterStatus === "overloaded" ? "after-overload" : "") + '"><div class="sim-lbl">After -' + res.simulation.ptoHours + 'h PTO</div><div class="sim-val">' + res.simulation.afterPct + '% (' + res.simulation.afterAvail + 'h avail)</div></div>' +
+          '</div>'
+        : "";
+
+      const hlHtml = res.highlights.length
+        ? '<ul class="ai-highlights-list">' + res.highlights.map((h) => "<li>" + esc(h) + "</li>").join("") + "</ul>"
+        : "";
+
+      const propHtml = res.proposals.length
+        ? '<div class="ai-proposals-grid">' +
+          res.proposals.map((p) =>
+            '<div class="ai-proposal-card">' +
+              '<div class="ai-proposal-top"><strong>' + esc(p.itemName) + '</strong><span class="ai-hours-pill">' + p.hoursInWeek + 'h · ' + esc(p.weekKey) + '</span></div>' +
+              '<div style="font-size:12.5px;color:#676879">Reassign <strong>' + esc(p.fromMemberName) + '</strong> → <strong>' + esc(p.toMemberName) + '</strong></div>' +
+              '<div class="ai-impact-strip">' + esc(p.impactSummary) + '</div>' +
+              '<div style="font-size:12px;color:#676879">' + esc(p.reason) + '</div>' +
+              '<button class="btn btn-primary btn-sm" type="button" data-ai-apply-item="' + esc(p.itemId) + '" data-ai-apply-to="' + esc(p.toMemberId) + '">Apply Rebalance Proposal</button>' +
+            '</div>'
+          ).join("") +
+          "</div>"
+        : "";
+
+      container.innerHTML =
+        '<div class="ai-meta-row">' +
+          '<span class="ai-intent-tag">' + esc(state.aiSidekickMode ? "MONDAY SIDEKICK SKILL" : "AI ADVISOR · " + res.intent) + '</span>' +
+          '<span class="ai-health-tag">Team Health Score: ' + res.healthScore + '/100</span>' +
+        '</div>' +
+        '<p class="ai-answer-text">' + esc(res.answer) + '</p>' +
+        simHtml +
+        hlHtml +
+        propHtml +
+        '<div class="ai-sidekick-json">' +
+          '<button id="btnToggleSidekickJson" class="btn btn-sm" type="button">' + (state.showSidekickJson ? "Hide" : "Inspect") + ' monday Sidekick Skill JSON</button>' +
+          (state.showSidekickJson ? "<pre>" + esc(JSON.stringify(res.sidekickPayload, null, 2)) + "</pre>" : "") +
+        '</div>';
+
+      container.querySelectorAll("[data-ai-apply-item]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const itemId = btn.dataset.aiApplyItem;
+          const toId = btn.dataset.aiApplyTo;
+          const item = state.items.find((it) => it.id === itemId);
+          const toMember = state.members.find((m) => m.id === toId);
+          if (item && toMember) {
+            item.ownerId = toId;
+            renderAll();
+            showToast("AI Proposal applied: moved \"" + item.name + "\" to " + toMember.name + " — heatmap updated.");
+          }
+        });
+      });
+
+      const toggleBtn = document.getElementById("btnToggleSidekickJson");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          state.showSidekickJson = !state.showSidekickJson;
+          renderAiAdvisor(data);
+        });
+      }
+    }
+
     // Event wiring
     document.querySelectorAll(".tab-btn").forEach((b) => {
       b.addEventListener("click", () => {
@@ -1011,6 +1527,32 @@
       state.ptoEntries.push({ id: "pto-" + Date.now(), memberId, date, hours, reason });
       renderAll();
       showToast("Added -" + hours + "h PTO on " + date + " — capacity recalculated.");
+    });
+
+    document.querySelectorAll("#aiPromptChips .ai-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#aiPromptChips .ai-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.aiSidekickMode = false;
+        state.aiPrompt = chip.dataset.prompt;
+        document.getElementById("aiPromptInput").value = state.aiPrompt;
+        renderAiAdvisor(window.__lastMatrix);
+      });
+    });
+    document.getElementById("aiPromptForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("aiPromptInput").value.trim();
+      if (!val) return;
+      document.querySelectorAll("#aiPromptChips .ai-chip").forEach((c) => c.classList.remove("active"));
+      state.aiSidekickMode = false;
+      state.aiPrompt = val;
+      renderAiAdvisor(window.__lastMatrix);
+    });
+    document.getElementById("btnRunSidekick").addEventListener("click", () => {
+      state.aiSidekickMode = true;
+      state.showSidekickJson = true;
+      renderAiAdvisor(window.__lastMatrix);
+      showToast("Executed monday Sidekick Skill: clearcapacity.ai_capacity_advisor");
     });
 
     renderAll();

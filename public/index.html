@@ -11,10 +11,12 @@
     <header class="topbar">
       <div class="brand-row">
         <h1>ClearCapacity</h1>
+        <span class="ai-pill">AI + Sidekick</span>
         <span id="boardName" class="board-pill">Loading board…</span>
       </div>
       <div class="actions">
         <div id="planQuota" class="quota-bar">Plan: <strong>Free</strong></div>
+        <button id="btnAiAdvisor" class="btn btn-ai" type="button">AI Capacity Advisor</button>
         <button id="btnRebalance" class="btn" type="button">Rebalance (<span id="rebalanceCount">0</span>)</button>
         <button id="btnSettings" class="btn" type="button">Team &amp; PTO</button>
         <button id="btnCsv" class="btn btn-primary" type="button">Export CSV</button>
@@ -30,7 +32,12 @@
       <div class="kpi-card"><div class="kpi-label">Balanced Weeks</div><div id="kpiBal" class="kpi-value success">—</div></div>
     </section>
 
-    <section class="card">
+    <div class="view-tabs" role="tablist">
+      <button id="tabMatrix" class="view-tab active" type="button" role="tab" aria-selected="true">Weekly Capacity Matrix</button>
+      <button id="tabAi" class="view-tab" type="button" role="tab" aria-selected="false">AI Capacity Advisor <span class="ai-dot">Sidekick</span></button>
+    </div>
+
+    <section id="matrixCard" class="card">
       <div class="card-header">
         <h2>Weekly Capacity Matrix</h2>
         <span style="font-size:12px;color:var(--text-muted)">Click any cell to inspect assigned items</span>
@@ -39,6 +46,31 @@
         <thead id="matrixHead"></thead>
         <tbody id="matrixBody"></tbody>
       </table>
+    </section>
+
+    <section id="aiCard" class="card ai-panel hidden">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <h2>AI Capacity Advisor</h2>
+          <span class="sidekick-badge">monday Sidekick Skill · Zero-Egress</span>
+        </div>
+        <button id="btnSidekickPreview" class="btn" type="button">Run Sidekick Health Check</button>
+      </div>
+      <div class="ai-body">
+        <div class="ai-chips" id="aiChips">
+          <button class="chip-btn" type="button" data-prompt="Who can absorb 12h of work next week?">Who can absorb 12h next week?</button>
+          <button class="chip-btn" type="button" data-prompt="Show overloaded people this sprint">Show overloaded people this sprint</button>
+          <button class="chip-btn" type="button" data-prompt="Simulate 1 day PTO for Ana">Simulate 1 day PTO</button>
+          <button class="chip-btn" type="button" data-prompt="Build smart workload rebalance plan">Smart rebalance plan</button>
+        </div>
+        <form id="aiPromptForm" class="ai-form">
+          <input id="aiPromptInput" type="text" placeholder="Ask about workload, PTO impact, or who can absorb 12h next week…" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Ask AI</button>
+        </form>
+        <div id="aiResult" class="ai-result">
+          <p style="color:var(--text-muted);margin:0">Click a quick prompt above or ask a question about your board's weekly capacity.</p>
+        </div>
+      </div>
     </section>
   </div>
 

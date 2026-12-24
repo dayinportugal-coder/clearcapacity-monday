@@ -1,0 +1,7 @@
+assets/
+docs/
+tests/
+.git/
+code.tar.gz
+MARKETPLACE_LISTING.md
+README.md

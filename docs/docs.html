@@ -71,6 +71,15 @@ mapps code:push</pre>
     <p>Required monday code environment variables: <code>MONDAY_CLIENT_SECRET</code>, <code>MONDAY_SIGNING_SECRET</code>, and <code>ENFORCE_SUBSCRIPTION=true</code>.</p>
   
     </div>
+    <section class="card" style="margin-top:20px">
+      <h2>AI Capacity Advisor &amp; monday Sidekick Skill</h2>
+      <p>ClearCapacity ships with a built-in, zero-egress deterministic AI Capacity Advisor hosted directly on <strong>monday code</strong>. No board data ever leaves monday.com and no external paid LLM APIs are required.</p>
+      <ul>
+        <li><strong>POST <code>/api/assistant/rebalance</code></strong> — Scans overloaded (&gt;100% capacity) and underutilized (&lt;65% capacity) team members across weeks and returns ranked task reassignment proposals with before/after utilization % impact.</li>
+        <li><strong>POST <code>/api/assistant/query</code></strong> — Answers natural-language capacity questions such as <em>"Who can absorb 12h of work next week?"</em>, <em>"Show overloaded people this sprint"</em>, and <em>"Simulate 1 day PTO for Ana"</em> directly from live board workload data.</li>
+        <li><strong>POST <code>/api/assistant/sidekick</code></strong> — Structured <strong>monday Sidekick Skill</strong> (<code>clearcapacity.ai_capacity_advisor</code>) returning Sidekick-compatible summary cards, markdown digests, and 1-click <code>reassign_item</code> suggested actions.</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="site-footer">

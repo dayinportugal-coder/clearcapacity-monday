@@ -22,6 +22,16 @@ const els = {
   btnRebalance: document.getElementById("btnRebalance"),
   btnSettings: document.getElementById("btnSettings"),
   btnCsv: document.getElementById("btnCsv"),
+  btnAiAdvisor: document.getElementById("btnAiAdvisor"),
+  tabMatrix: document.getElementById("tabMatrix"),
+  tabAi: document.getElementById("tabAi"),
+  matrixCard: document.getElementById("matrixCard"),
+  aiCard: document.getElementById("aiCard"),
+  aiChips: document.getElementById("aiChips"),
+  aiPromptForm: document.getElementById("aiPromptForm"),
+  aiPromptInput: document.getElementById("aiPromptInput"),
+  aiResult: document.getElementById("aiResult"),
+  btnSidekickPreview: document.getElementById("btnSidekickPreview"),
 };
 
 function esc(str) {
@@ -260,6 +270,120 @@ function openSettingsDrawer() {
     await loadCapacity();
   });
 }
+
+function setActiveView(view) {
+  const isAi = view === "ai";
+  els.matrixCard.classList.toggle("hidden", isAi);
+  els.aiCard.classList.toggle("hidden", !isAi);
+  els.tabMatrix.classList.toggle("active", !isAi);
+  els.tabAi.classList.toggle("active", isAi);
+  els.tabMatrix.setAttribute("aria-selected", String(!isAi));
+  els.tabAi.setAttribute("aria-selected", String(isAi));
+}
+
+function renderAiResponse(data, isSidekick = false) {
+  const payload = isSidekick ? data.data || {} : data;
+  const answer = isSidekick ? data.summary : data.answer;
+  const highlights = payload.highlights || [];
+  const proposals = payload.proposals || [];
+
+  const highlightsHtml = highlights.length
+    ? `<ul class="ai-highlights">${highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`
+    : "";
+
+  const proposalsHtml = proposals.length
+    ? `<div class="ai-proposals">${proposals
+        .map(
+          (p) => `<div class="ai-prop-card">
+            <strong>${esc(p.itemName)}</strong> (${p.hoursInWeek}h · ${esc(p.weekKey)})
+            <div style="font-size:12px;color:var(--text-muted);margin-top:3px">
+              ${esc(p.fromMemberName)} → <strong>${esc(p.toMemberName)}</strong>
+            </div>
+            <div class="ai-prop-impact">${esc(p.impactSummary || "")}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">${esc(p.reason)}</div>
+            <button class="btn btn-primary" data-ai-item="${esc(p.itemId)}" data-ai-to="${esc(p.toMemberId)}">
+              Apply Rebalance Proposal
+            </button>
+          </div>`
+        )
+        .join("")}</div>`
+    : "";
+
+  els.aiResult.innerHTML = `
+    <div class="ai-answer-box">
+      <div style="font-size:11.5px;font-weight:700;color:var(--primary);margin-bottom:6px">
+        ${isSidekick ? "MONDAY SIDEKICK SKILL · " + esc(data.skill || "") : "AI CAPACITY ADVISOR · " + esc(data.intent || "analysis")}
+      </div>
+      <p>${esc(answer || "Analysis complete.")}</p>
+      ${highlightsHtml}
+    </div>
+    ${proposalsHtml}
+  `;
+
+  els.aiResult.querySelectorAll("[data-ai-item]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await fetch(`/api/boards/${encodeURIComponent(state.boardId)}/rebalance`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({
+          itemId: btn.dataset.aiItem,
+          toMemberId: btn.dataset.aiTo,
+        }),
+      });
+      await loadCapacity();
+      await runAiQuery(els.aiPromptInput.value || "Build smart workload rebalance plan");
+    });
+  });
+}
+
+async function runAiQuery(prompt) {
+  setActiveView("ai");
+  els.aiPromptInput.value = prompt;
+  els.aiResult.innerHTML = '<p style="color:var(--text-muted);margin:0">Analyzing board capacity…</p>';
+  const res = await fetch("/api/assistant/query", {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({ boardId: state.boardId, prompt }),
+  });
+  if (!res.ok) {
+    els.aiResult.innerHTML = '<p style="color:var(--overloaded);margin:0">Could not complete AI query.</p>';
+    return;
+  }
+  const data = await res.json();
+  renderAiResponse(data, false);
+}
+
+async function runSidekickHealthCheck() {
+  setActiveView("ai");
+  els.aiResult.innerHTML = '<p style="color:var(--text-muted);margin:0">Running monday Sidekick Skill…</p>';
+  const res = await fetch("/api/assistant/sidekick", {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({ boardId: state.boardId, action: "health_check" }),
+  });
+  if (!res.ok) return;
+  const data = await res.json();
+  renderAiResponse(data, true);
+}
+
+els.tabMatrix.addEventListener("click", () => setActiveView("matrix"));
+els.tabAi.addEventListener("click", () => setActiveView("ai"));
+els.btnAiAdvisor.addEventListener("click", () => runAiQuery("Build smart workload rebalance plan"));
+els.btnSidekickPreview.addEventListener("click", runSidekickHealthCheck);
+els.aiChips.querySelectorAll("[data-prompt]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    let p = btn.dataset.prompt;
+    if (p.includes("for Ana") && state.payload?.matrix?.rows?.[0]?.name) {
+      p = `Simulate 1 day PTO for ${state.payload.matrix.rows[0].name.split(" ")[0]}`;
+    }
+    runAiQuery(p);
+  });
+});
+els.aiPromptForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const prompt = els.aiPromptInput.value.trim();
+  if (prompt) runAiQuery(prompt);
+});
 
 els.drawerClose.addEventListener("click", closeDrawer);
 els.drawerBackdrop.addEventListener("click", (e) => {

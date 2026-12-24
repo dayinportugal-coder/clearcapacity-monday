@@ -10,6 +10,7 @@ import { createHealthRouter } from "./routes/health.js";
 import { createCapacityRouter } from "./routes/capacity.js";
 import { createSettingsRouter } from "./routes/settings.js";
 import { createLifecycleRouter } from "./routes/lifecycle.js";
+import { createAssistantRouter } from "./routes/assistant.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, "../public");
@@ -36,6 +37,7 @@ export function createApp(overrides = {}) {
   app.use(createCapacityRouter({ config, auth, resolveStorage, mondayApi }));
   app.use(createSettingsRouter({ config, auth, resolveStorage }));
   app.use(createLifecycleRouter({ auth, logger }));
+  app.use(createAssistantRouter({ config, auth, resolveStorage, mondayApi }));
 
   app.use(express.static(PUBLIC_DIR));
 
